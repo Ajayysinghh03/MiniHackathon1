@@ -1,21 +1,34 @@
 package MiniProject.backend.repository;
 
 import MiniProject.backend.entity.Complaint;
+import MiniProject.backend.entity.User;
+import MiniProject.backend.enums.ComplaintStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Query;
-import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
-public interface ComplaintRepository extends JpaRepository<Complaint, Integer> {
-    @Query
-    List<Complaint> findByCategoryIgnoreCase(String category);
+public interface ComplaintRepository extends JpaRepository<Complaint, Long> {
 
-    @Query
-    List<Complaint> findByBrandIgnoreCase(String brand);
+    Optional<Complaint> findByComplaintCode(String complaintCode);
 
-    @Query
-    List<Complaint> findByAvailable(boolean available);
+    boolean existsByComplaintCode(String complaintCode);
+
+    List<Complaint> findByStudent(User student);
+
+    List<Complaint> findByStudentIdOrderByCreatedAtDesc(Long studentId);
+
+    List<Complaint> findByAssignedStaff(User staff);
+
+    List<Complaint> findByAssignedStaffIdOrderByCreatedAtDesc(Long staffId);
+
+    List<Complaint> findByStatus(ComplaintStatus status);
+
+    List<Complaint> findByCategoryId(Long categoryId);
+
+    List<Complaint> findAllByOrderByCreatedAtDesc();
+
+
 }

@@ -9,7 +9,7 @@ import MiniProject.backend.repository.UserRepository;
 import MiniProject.backend.security.JwtService;
 
 import lombok.RequiredArgsConstructor;
-
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -19,6 +19,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 @Service
 @RequiredArgsConstructor
+//@Autowired
 public class AuthService {
 
     private final UserRepository userRepository;
