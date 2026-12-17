@@ -19,6 +19,9 @@ public class Complaint {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(length = 2000)
+    private String resolutionRemarks;
+
     @Column(nullable = false, unique = true)
     private String complaintCode;
 
@@ -33,7 +36,7 @@ public class Complaint {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private ComplaintStatus status = ComplaintStatus.SUBMITTED;
+    private ComplaintStatus status = ComplaintStatus.PENDING;
 
     // Student who submitted the complaint
     @ManyToOne(fetch = FetchType.LAZY)
@@ -61,7 +64,7 @@ public class Complaint {
         updatedAt = createdAt;
 
         if (status == null) {
-            status = ComplaintStatus.SUBMITTED;
+            status = ComplaintStatus.PENDING;
         }
     }
 
