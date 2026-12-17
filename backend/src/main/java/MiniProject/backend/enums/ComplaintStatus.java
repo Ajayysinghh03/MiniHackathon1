@@ -1,10 +1,7 @@
 package MiniProject.backend.enums;
 
-public enum ComplaintStatus{
-    SUBMITTED,
-    ASSIGNED,
+public enum ComplaintStatus {
+    PENDING,
     IN_PROGRESS,
-    RESOLVED,
-    REJECTED,
-    CLOSED
+    RESOLVED
 }
