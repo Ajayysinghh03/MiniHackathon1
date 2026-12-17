@@ -33,7 +33,7 @@ public class Complaint {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private ComplaintStatus status = ComplaintStatus.PENDING;
+    private ComplaintStatus status = ComplaintStatus.SUBMITTED;
 
     // Student who submitted the complaint
     @ManyToOne(fetch = FetchType.LAZY)
@@ -61,7 +61,7 @@ public class Complaint {
         updatedAt = createdAt;
 
         if (status == null) {
-            status = ComplaintStatus.PENDING;
+            status = ComplaintStatus.SUBMITTED;
         }
     }
 
