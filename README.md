@@ -124,14 +124,6 @@ The app runs at http://localhost:5173 and forwards `/api` requests to the backen
 
 Protected endpoints require the header `Authorization: Bearer <token>`.
 
-### Example
-
-```bash
-curl -X POST http://localhost:8080/api/auth/login \
-  -H "Content-Type: application/json" \
-  -d '{"email":"admin@campus.com","password":"admin123"}'
-```
-
 ## Database Tables
 
 | Table        | Purpose                                                        |
