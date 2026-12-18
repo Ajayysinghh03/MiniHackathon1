@@ -109,7 +109,7 @@ public class ComplaintService {
 
     @Transactional
     public ComplaintResponse updateStatus(Long complaintId, ComplaintStatus newStatus, String remarks,
-                                          String email, Role role) {
+                                        String email, Role role) {
 
         if (role != Role.ADMIN && role != Role.STAFF) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You cannot update complaint status");
@@ -124,7 +124,8 @@ public class ComplaintService {
 
         ComplaintStatus old = complaint.getStatus();
         boolean valid = (old == ComplaintStatus.PENDING && newStatus == ComplaintStatus.IN_PROGRESS)
-                || (old == ComplaintStatus.IN_PROGRESS && newStatus == ComplaintStatus.RESOLVED);
+                || (old == ComplaintStatus.IN_PROGRESS && newStatus == ComplaintStatus.RESOLVED)
+                || (old == ComplaintStatus.IN_PROGRESS && newStatus == ComplaintStatus.PENDING);
 
         if (!valid) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
@@ -133,6 +134,12 @@ public class ComplaintService {
 
         if (newStatus == ComplaintStatus.IN_PROGRESS && complaint.getAssignedStaff() == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Assign a staff member before starting work");
+        }
+
+        if (old == ComplaintStatus.IN_PROGRESS && newStatus == ComplaintStatus.PENDING
+                && (remarks == null || remarks.isBlank())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Remarks are required when marking a complaint as pending");
         }
 
         complaint.setStatus(newStatus);
